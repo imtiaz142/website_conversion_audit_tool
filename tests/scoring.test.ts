@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { computeScores, classifyTier, computeInputHash } from '../src/core/scoring.js';
-import { CATEGORIES, getAllQuestions } from '../src/config/questions.js';
+import { getAllQuestions } from '../src/config/questions.js';
 import type { AuditResponse, Question } from '../src/types.js';
 
 function buildAllResponses(fraction: number): AuditResponse[] {

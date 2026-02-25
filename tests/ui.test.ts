@@ -3,7 +3,7 @@ import { CATEGORIES, getAllQuestions, getTotalQuestionCount, APP_VERSION } from 
 import { AuditStateMachine, AuditState } from '../src/core/state.js';
 import { computeScores } from '../src/core/scoring.js';
 import { generateFeedback } from '../src/core/feedback.js';
-import type { AuditResponse, AuditResult, Question } from '../src/types.js';
+import type { AuditResponse, AuditResult } from '../src/types.js';
 
 function setupDOM(): void {
   document.body.innerHTML = `

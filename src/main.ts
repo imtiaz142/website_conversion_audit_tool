@@ -17,7 +17,6 @@ let responses: AuditResponse[] = [];
 let websiteUrl = '';
 let currentCategoryIndex = 0;
 let auditResult: AuditResult | null = null;
-let auditStartTime: number | null = null;
 let submitInProgress = false;
 let storageAvailable = true;
 
@@ -129,7 +128,6 @@ function startAudit(): void {
   currentCategoryIndex = 0;
   responses = [];
   auditResult = null;
-  auditStartTime = Date.now();
   stateMachine.reset();
   stateMachine.transition(AuditState.IN_PROGRESS);
   logger.auditStarted(getTotalQuestionCount());
@@ -140,7 +138,6 @@ function startAudit(): void {
 function resumeDraft(draft: AuditDraft): void {
   responses = [...draft.responses];
   websiteUrl = draft.websiteUrl ?? '';
-  auditStartTime = Date.now();
   stateMachine.reset();
   stateMachine.transition(AuditState.IN_PROGRESS);
   logger.draftRestored(responses.length);

@@ -10,9 +10,15 @@ interface LogEntry {
   [key: string]: unknown;
 }
 
-const isDev: boolean = typeof process !== 'undefined'
-  ? process.env.NODE_ENV !== 'production'
-  : true;
+const isDev: boolean = (() => {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const g = globalThis as any;
+    return !g.process?.env?.NODE_ENV || g.process.env.NODE_ENV !== 'production';
+  } catch {
+    return true;
+  }
+})();
 
 function emitLog(level: 'info' | 'warn' | 'error', event: string, data: Record<string, unknown>): void {
   if (!isDev) return;

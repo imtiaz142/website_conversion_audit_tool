@@ -37,9 +37,6 @@ describe('Question Configuration', () => {
     }
   });
 
-  // Note: Display labels show "1-5" per FR-03 but score values are 0-4
-  // so lowest possible total score is 0 (EC-10).
-  // TODO: Spec update needed to clarify FR-03 vs EC-10 ambiguity.
   it('rating questions have 5 options with labels', () => {
     for (const q of getAllQuestions().filter(q => q.inputType === 'rating')) {
       expect(q.options).toHaveLength(5);

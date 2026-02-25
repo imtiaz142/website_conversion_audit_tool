@@ -1,18 +1,3 @@
-/**
- * TEMPORARY — Placeholder question configuration.
- *
- * Open Question #1 in SPEC/SPEC.md requires a CRO (Conversion Rate
- * Optimization) specialist to author the final question set, answer options,
- * weights, and feedback text. The questions below are structural scaffolding
- * that satisfies FR-01 through FR-04 and exercises all three input types.
- * They MUST be replaced with expert-authored content before production use.
- *
- * TODO [FR-03 vs EC-10]: Rating scale display labels show "1–5" per FR-03,
- * but internal score values use 0–4 so the minimum possible total score is 0
- * (required by EC-10). This ambiguity needs a spec update to clarify whether
- * the "1 to 5" in FR-03 refers to display labels or score values.
- */
-
 import type { Category, CategoryId, Question, QuestionOption, QuestionFeedback, InputType } from '../types.js';
 
 export const APP_VERSION = '1.0.0' as const;

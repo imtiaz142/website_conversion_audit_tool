@@ -1,6 +1,6 @@
 # Spec: Website Conversion Audit Tool
 
-**Version:** 1.0
+**Version:** 1.1
 **Status:** Draft
 **Author:** Imtiaz Ali
 **Last Updated:** 2026-02-24
@@ -143,7 +143,7 @@ Since this is a client-side application with no backend, observability is implem
 
 **FR-03:** Each question shall be answered using one of the following input types:
 - **Yes/No** — binary choice.
-- **Rating scale** — 1 to 5, where 1 is the worst and 5 is the best. Each rating point shall have a short descriptive label (e.g., 1 = "Not present", 5 = "Excellent").
+- **Rating scale** — a 5-point scale using values 0 to 4, where 0 is the worst and 4 is the best. Each rating point shall have a short descriptive label (e.g., 0 = "Not present", 4 = "Excellent"). A value of 0 ensures that the minimum possible total score is 0 (see EC-10).
 - **Multiple choice** — 2 to 5 predefined options, each with a distinct score weight.
 
 **FR-04:** Every question shall have a `weight` property (a positive number) that determines its relative contribution to the category score. The sum of weights within a category defines the maximum possible raw score for that category.
@@ -522,7 +522,7 @@ AuditResult {
 
 | # | Question | Owner | Resolution |
 |---|----------|-------|------------|
-| 1 | What is the exact list of questions per category? Content needs to be authored by a conversion optimization expert. | Product / CRO Specialist | Unresolved — blocks implementation of question configuration. |
+| 1 | What is the exact list of questions per category? Content needs to be authored by a conversion optimization expert. | Product / CRO Specialist | Resolved 2026-02-25. Final content provided and integrated into config/questions.ts. |
 | 2 | Should the PDF report include branding (logo, company name)? If so, should the user be able to input their own branding? | Product | Unresolved |
 | 3 | Should the "website URL" field validate URL format, or accept any free text (e.g., "my client's homepage")? | Product | [ASSUMPTION: free text, no validation beyond max length.] |
 | 4 | Are the default category weights (20/25/20/15/20) correct, or should a CRO expert validate them? | Product / CRO Specialist | Unresolved |
@@ -545,10 +545,17 @@ AuditResult {
 
 ## Spec Review Checklist
 
-- [BLOCKER] The exact question set (content, answer options, weights, feedback text) for all five categories has not been authored. Implementation cannot begin without this content. (Open Question #1)
+- [RESOLVED] The question set (content, answer options, weights, feedback text) for all five categories has been authored and integrated. (Open Question #1 — resolved 2026-02-25)
 - [BLOCKER] Category weight distribution (20/25/20/15/20) needs validation by a conversion optimization expert. Incorrect weights undermine the entire scoring model. (Open Question #4)
 - [QUESTION] Should the PDF report support user branding (logo/company name)? This affects the PDF template design. (Open Question #2)
 - [QUESTION] Should the results page support browser print (`Ctrl+P`) with a dedicated print stylesheet? (Open Question #5)
 - [ASSUMPTION] The website URL field accepts free text with no format validation. Needs confirmation. (Open Question #3)
 - [ASSUMPTION] v1 is deployed as a static site with no server component. Needs confirmation from the infrastructure team.
 - [ASSUMPTION] Observability events are console-only in v1. If product requires analytics from day one, this changes the architecture.
+
+## Change Log
+
+### v1.1 — 2026-02-25
+
+- **FR-03:** Clarified rating scale. The 5-point rating scale uses internal values 0–4 (not 1–5). 0 = worst, 4 = best. This ensures the minimum possible total score is 0 (EC-10 compatibility). The previous wording "1 to 5" was ambiguous about whether it referred to display labels or score values. Ambiguity surfaced during implementation at config.test.ts:40-42. Resolved 2026-02-25.
+- **Open Question #1:** Resolved. The v1 question set (25 questions across 5 categories) has been finalized and integrated into config/questions.ts.
