@@ -1,0 +1,33 @@
+{
+  "name": "website_conversion_audit_tool",
+  "version": "1.0.0",
+  "description": "Website Conversion Audit Tool - Client-side conversion optimization audit",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imtiaz142/website_conversion_audit_tool.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/imtiaz142/website_conversion_audit_tool/issues"
+  },
+  "homepage": "https://github.com/imtiaz142/website_conversion_audit_tool#readme",
+  "dependencies": {
+    "jspdf": "^4.2.0"
+  },
+  "devDependencies": {
+    "jsdom": "^28.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18"
+  }
+}
